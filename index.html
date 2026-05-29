@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shreya, My Universe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #050505;
+            --text-main: #ffffff;
+            --text-sub: #a0a0a0;
+            --accent: #ff2a5f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.08);
+            --shadow: rgba(0, 0, 0, 0.7);
+        }
+
+        .light-theme {
+            --bg: #f7f9fc;
+            --text-main: #111111;
+            --text-sub: #555555;
+            --accent: #d61b4a;
+            --card-bg: rgba(0, 0, 0, 0.02);
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Montserrat', sans-serif;
+            transition: background-color 0.8s ease, color 0.8s ease;
+            overflow-x: hidden;
+        }
+
+        /* Premium Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 10px; }
+
+        /* Premium Animated Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 20px var(--shadow);
+        }
+        .theme-toggle:hover { transform: scale(1.1); border-color: var(--accent); }
+        .theme-toggle svg { width: 24px; height: 24px; fill: var(--text-main); transition: fill 0.4s; }
+
+        /* Cinematic Layouts */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 100px 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -1px;
+        }
+
+        /* Hero Styling */
+        .hero-h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.1; font-weight: 700; text-align: center; }
+        .hero-sub { color: var(--accent); font-size: 1.2rem; text-transform: uppercase; letter-spacing: 4px; margin-top: 20px; font-weight: 600; text-align: center; }
+
+        /* Scroll Animation States */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Letter Box */
+        .letter-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 60px;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px var(--shadow);
+            max-width: 800px;
+            margin: 40px auto;
+        }
+
+        .apology-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            line-height: 2;
+            font-style: italic;
+            color: var(--text-main);
+            text-align: center;
+        }
+
+        /* Luxury Photo Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            max-width: 850px; 
+            margin: 0 auto;
+            width: 100%;
+        }
+        @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px var(--shadow);
+            border: 1px solid var(--border);
+            aspect-ratio: 4/5;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .card:hover img { transform: scale(1.08); }
+
+        /* Ambient Glow Backdrop */
+        .glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--accent);
+            filter: blur(150px);
+            opacity: 0.15;
+            pointer-events: none;
+            z-index: 0;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <svg id="theme-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zm0-12c.55 0 1 .45 1 1v2c0 .55-.45 1-1 1s-1-.45-1-1V2c0-.55.45-1 1-1zm0 18c.55 0 1 .45 1 1v2c0 .55-.45 1-1 1s-1-.45-1-1v-2c0-.55.45-1 1-1zm10-10c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1s.45-1 1-1h2c.55 0 1 .45 1 1zM6 12c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1s.45-1 1-1h2c.55 0 1 .45 1 1z"/></svg>
+    </button>
+
+    <section>
+        <div class="glow" style="top: 10%; left: 20%;"></div>
+        <div class="container reveal">
+            <h1 class="hero-h1">Shreya.</h1>
+            <p class="hero-sub">The Only One Who Matters</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="glow" style="bottom: 10%; right: 10%;"></div>
+        <div class="container reveal">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 20px;">My Confession</h2>
+            <div class="letter-box">
+                <p class="apology-text">
+                    Shreya, My lil pretty baby gilr 
+                    listen, I need to say this from the bottom of my heart. I acted incredibly stupidly and stubbornly.
+                    As an example: I tried to die several fucking times, You told me to not to do that but i did.
+                    It was my mistake even you told me lot of thing that i didn't.
+                    I brushed it off and didn't listened. I know it made you feel ignored and frustrated, and it made you genuinely angry.
+                    Ik it's so fateful to you but i had nothing to do. I hate that I caused that.
+                    You give me so much love, you care for me so intensely.
+                    I am so deeply sorry for being a fucking bulshit to you!! I'm sorry😭. Please forgive your Shishir.
+                    I promise to listen and be better for you. II❤U MY LIL PRETTY BABY GIRL AND I NEED YOU😭.
+                    PLS FORGIVE ME!!!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container reveal">
+            <div class="grid">
+                <div class="card">
+                    <img src="shreya1.jpg" alt="Shreya Elegance">
+                </div>
+                <div class="card">
+                    <img src="shreya2.jpg" alt="Shreya Beauty">
+                </div>
+                <div class="card">
+                    <img src="roblox1.jpg" alt="Roblox Origins">
+                </div>
+                <div class="card">
+                    <img src="roblox2.jpg" alt="Roblox Journey">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: linear-gradient(to bottom, transparent, rgba(255, 42, 95, 0.05));">
+        <div class="container reveal" style="text-align: center;">
+            <h2 style="font-size: 3.5rem; margin-bottom: 20px;">I love you so much my lil pretty baby girl!!<br>umahh</h2>
+            <p style="color: var(--text-sub); font-size: 1.2rem; max-width: 600px; margin: 0 auto 40px; line-height: 1.8;">
+                From a random Roblox server to the center of my entire world.
+                You are friendly, loyal, and everything I ever needed.
+            </p>
+            <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; color: var(--accent);">— Forever Yours, Shishir</p>
+        </div>
+    </section>
+
+    <script>
+        // Light/Dark Toggle Function
+        function toggleTheme() {
+            document.body.classList.toggle('light-theme');
+            const icon = document.getElementById('theme-icon');
+            if(document.body.classList.contains('light-theme')) {
+                // Swaps to Moon icon when in light mode
+                icon.innerHTML = '<path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>';
+            } else {
+                // Swaps back to Sun icon when in dark mode
+                icon.innerHTML = '<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3zm0-12c.55 0 1 .45 1 1v2c0 .55-.45 1-1 1s-1-.45-1-1V2c0-.55.45-1 1-1zm0 18c.55 0 1 .45 1 1v2c0 .55-.45 1-1 1s-1-.45-1-1v-2c0-.55.45-1 1-1zm10-10c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1s.45-1 1-1h2c.55 0 1 .45 1 1zM6 12c0 .55-.45 1-1 1H3c-.55 0-1-.45-1-1s.45-1 1-1h2c.55 0 1 .45 1 1z"/>';
+            }
+        }
+
+        // Intersection Observer Engine for smooth element fade-up
+        const observerOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(element => {
+            observer.observe(element);
+        });
+    </script>
+</body>
+</html>
